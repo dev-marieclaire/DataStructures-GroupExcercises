@@ -18,6 +18,16 @@ void Menu::pressEnter()
     std::getline(std::cin, dummy);
 }
 
+void Menu::freeTree(BinaryTree *bintree) {
+    if (bintree->isEmpty()) {
+        std::cout << "El árbol está vacío." << std::endl;
+        return;
+    }
+
+    bintree->freeFromRoot();
+    std::cout << "Árbol liberado" << std::endl;
+}
+
 void Menu::showTree(BinaryTree *bintree)
 {
     if (bintree->isEmpty())
@@ -34,13 +44,13 @@ void Menu::showTree(BinaryTree *bintree)
     switch (option)
     {
         case '1':
-            // bintree->showPreOrderFromRoot();
+            bintree->showPreOrderFromRoot();
             break;
         case '2':
             bintree->showInOrderFromRoot();
             break;
         case '3':
-            // bintree->showPostOrderFromRoot();
+            bintree->showPostOrderFromRoot();
             break;
     }
 }
@@ -137,7 +147,7 @@ void Menu::show()
     do
     {
         std::cout << "Ingrese una opción:" << std::endl;
-        std::cout << " 0) Salir\n 1) Liberar\n 2) Mostrar\n 4) Insertar\n 5) Eliminar\n 6) Modificar\n>> ";
+        std::cout << " 0) Salir\n 1) Liberar\n 2) Mostrar\n 3)Buscar\n 4) Insertar\n 5) Eliminar\n 6) Modificar\n>> ";
         std::cin >> option;
         switch (option)
         {
@@ -145,8 +155,7 @@ void Menu::show()
                 exit(EXIT_SUCCESS);
                 break;
             case '1':
-                // Aqui va el liberar.
-                // bintree.free();
+                freeTree(&bintree);
                 break;
             case '2':
                 showTree(&bintree);

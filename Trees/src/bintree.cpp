@@ -16,6 +16,30 @@ void BinaryTree::insert(Node **n, char v)
 void BinaryTree::insertFromRoot(char v)
 { insert(&R, v); }
 
+void BinaryTree::free(Node *n) {
+    if (n == nullptr) return;
+
+    free(n->L);
+    free(n->R);
+    n->L = nullptr;
+    n->R = nullptr;
+}
+
+void BinaryTree::freeFromRoot() 
+{ 
+    free(R); 
+    R = nullptr;
+}
+
+void BinaryTree::showPreOrder(Node *n)
+{
+    if (n == nullptr) return;
+
+    std::cout << n->Info << std::endl;
+    showPreOrder(n->L);
+    showPreOrder(n->R);
+}
+
 void BinaryTree::showInOrder(Node *n)
 {
     if (n == nullptr) return;
@@ -23,6 +47,15 @@ void BinaryTree::showInOrder(Node *n)
     showInOrder(n->L);
     std::cout << n->Info << std::endl;
     showInOrder(n->R);
+}
+
+void BinaryTree::showPostOrder(Node *n)
+{
+    if (n == nullptr) return;
+
+    showPostOrder(n->L);
+    showPostOrder(n->R);
+    std::cout << n->Info << std::endl;
 }
 
 // Eliminar y Modificar lo necesitan; descomentar o reemplazar por su version.
@@ -145,5 +178,6 @@ void BinaryTree::modifyFromRoot(char v)
     modify(R, v);
 }
 
-
+void BinaryTree::showPreOrderFromRoot() { showPreOrder(R); }
 void BinaryTree::showInOrderFromRoot() { showInOrder(R); }
+void BinaryTree::showPostOrderFromRoot() { showPostOrder(R); }

@@ -12,7 +12,7 @@ public:
 
     void show(); // Despliega el menú.
 
-    // void freeTree(); // Libera el árbol.
+    void freeTree(BinaryTree *bintree); // Libera el árbol.
 
     void showTree(BinaryTree *bintree); // Pregunta el método de impresión y lo ejecuta.
 

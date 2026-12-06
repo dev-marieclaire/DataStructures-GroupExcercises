@@ -29,16 +29,17 @@ public:
         degree = 0;
     }
     
-    // free(); // librerar
+    void free(Node *n); // liberar
+    void freeFromRoot();
 
     void showInOrder(Node *n);
     void showInOrderFromRoot();
 
-    // showPreOrder(Node *n);
-    // showPreOrderFromRoot();
+    void showPreOrder(Node *n);
+    void showPreOrderFromRoot();
 
-    // showPostOrder(Node *n);
-    // showPostOrderFromRoot();
+    void showPostOrder(Node *n);
+    void showPostOrderFromRoot();
 
     Node *search(Node *n, char v);
     Node *searchFromRoot(char v);
