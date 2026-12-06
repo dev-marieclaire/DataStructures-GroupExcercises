@@ -45,6 +45,23 @@ void Menu::showTree(BinaryTree *bintree)
     }
 }
 
+void Menu::searchTree(BinaryTree* bintree)
+{
+    char val;
+
+    std::cout << "Introduce el valor a buscar:\n>> ";
+    std::cin >> val;
+
+    Node* e = bintree->searchFromRoot(val);
+    if (e == nullptr)
+    {
+        std::cout << "Valor no encontrado" << std::endl;
+        return;
+    }
+
+    std::cout << "Valor encontrado exitosamente en la dirección: " << e << std::endl;
+}
+
 void Menu::insertTree(BinaryTree *bintree)
 {
     char val;
@@ -135,7 +152,7 @@ void Menu::show()
                 showTree(&bintree);
                 break;
             case '3':
-                // Aqui va el search.
+                searchTree(&bintree);
                 break;
             case '4':
                 insertTree(&bintree);

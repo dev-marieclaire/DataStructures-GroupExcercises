@@ -16,7 +16,7 @@ public:
 
     void showTree(BinaryTree *bintree); // Pregunta el método de impresión y lo ejecuta.
 
-    // void searchTree();
+    void searchTree(BinaryTree *bintree);
     void deleteTree(BinaryTree* bintree);
     void modifyTree(BinaryTree* bintree);
 

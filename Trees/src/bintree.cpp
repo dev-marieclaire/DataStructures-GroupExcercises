@@ -14,9 +14,7 @@ void BinaryTree::insert(Node **n, char v)
 }
 
 void BinaryTree::insertFromRoot(char v)
-{
-    insert(&R, v);
-}
+{ insert(&R, v); }
 
 void BinaryTree::showInOrder(Node *n)
 {
@@ -29,19 +27,19 @@ void BinaryTree::showInOrder(Node *n)
 
 // Eliminar y Modificar lo necesitan; descomentar o reemplazar por su version.
 //
-// Node *BinaryTree::search(Node *n, char v)
-// {
-//     if (n == nullptr) return nullptr;
-//     if (n->Info == v) return n;
-//
-//     if (is_greater(v, n->Info)) return search(n->R, v);
-//     return search(n->L, v); 
-// }
-//
-// Node *BinaryTree::searchFromRoot(char v)
-// {
-//     return search(R, v);
-// }
+Node *BinaryTree::search(Node *n, char v)
+{
+    if (n == nullptr) return nullptr;
+    if (n->Info == v) return n;
+
+    if (is_greater(v, n->Info)) return search(n->R, v);
+    return search(n->L, v); 
+}
+
+Node *BinaryTree::searchFromRoot(char v)
+{
+    return search(R, v);
+}
 
 
 // ---------- Buscar padre ----------
