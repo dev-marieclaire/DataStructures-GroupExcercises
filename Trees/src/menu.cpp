@@ -70,6 +70,34 @@ void Menu::insertTree(BinaryTree *bintree)
     bintree->insertFromRoot(val);
 }
 
+void Menu::deleteTree(BinaryTree* bintree)
+{
+    char val;
+
+    std::cout << "Introduce el valor a eliminar:\n>> ";
+    std::cin >> val;
+
+    Node* e = bintree->removeFromRoot(val);
+    if (e == nullptr)
+    {
+        std::cout << "Valor no encontrado" << std::endl;
+        return;
+    }
+
+    delete e;
+    std::cout << "Valor eliminado" << std::endl;
+}
+
+void Menu::modifyTree(BinaryTree* bintree)
+{
+    char val;
+
+    std::cout << "Introduce el valor a modificar:\n>> ";
+    std::cin >> val;
+
+    bintree->modifyFromRoot(val);
+}
+
 void Menu::credits()
 {
     std::cout << "\n*********************************************************\n"
@@ -92,7 +120,7 @@ void Menu::show()
     do
     {
         std::cout << "Ingrese una opción:" << std::endl;
-        std::cout << " 0) Salir\n 1) Liberar\n 2) Mostrar\n 4) Insertar\n>> ";
+        std::cout << " 0) Salir\n 1) Liberar\n 2) Mostrar\n 4) Insertar\n 5) Eliminar\n 6) Modificar\n>> ";
         std::cin >> option;
         switch (option)
         {
@@ -111,6 +139,12 @@ void Menu::show()
                 break;
             case '4':
                 insertTree(&bintree);
+                break;
+            case '5':
+                deleteTree(&bintree);
+                break;
+            case '6':
+                modifyTree(&bintree);
                 break;
             case '7':
                 credits();

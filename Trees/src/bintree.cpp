@@ -27,4 +27,125 @@ void BinaryTree::showInOrder(Node *n)
     showInOrder(n->R);
 }
 
+// Eliminar y Modificar lo necesitan; descomentar o reemplazar por su version.
+//
+// Node *BinaryTree::search(Node *n, char v)
+// {
+//     if (n == nullptr) return nullptr;
+//     if (n->Info == v) return n;
+//
+//     if (is_greater(v, n->Info)) return search(n->R, v);
+//     return search(n->L, v); 
+// }
+//
+// Node *BinaryTree::searchFromRoot(char v)
+// {
+//     return search(R, v);
+// }
+
+
+// ---------- Buscar padre ----------
+
+Node* BinaryTree::searchParent(Node* n, Node* e)
+{
+    if (n == nullptr) return nullptr;
+    if (n->L == e || n->R == e) return n;
+
+    Node* p = searchParent(n->L, e);
+    if (p) return p;
+    return searchParent(n->R, e);
+}
+
+// ---------- Eliminar ----------
+
+Node* BinaryTree::remove(Node* n, char v)
+{
+    Node* E = search(n, v);
+    if (E == nullptr) return nullptr;
+
+    // Tiene 2 hijos: se intercambia con el mayor del subarbol izquierdo.
+    if (E->R && E->L)
+    {
+        Node* T = E->L;
+        while (T->R) T = T->R;
+
+        char temp = T->Info;
+        T->Info = E->Info;
+        E->Info = temp;
+        return remove(T, v);
+    }
+
+    // No tiene hijos (hoja).
+    if (E->R == nullptr && E->L == nullptr)
+    {
+        if (E == R)
+        {
+            R = nullptr;
+            return E;
+        }
+        Node* P = searchParent(R, E);
+        if (P->L == E) P->L = nullptr;
+        else P->R = nullptr;
+        return E;
+    }
+
+    // Solo tiene hijo derecho.
+    if (E->R)
+    {
+        if (E == R)
+        {
+            R = E->R;
+            E->R = nullptr;
+            return E;
+        }
+        Node* P = searchParent(R, E);
+        if (P->L == E) P->L = E->R;
+        else P->R = E->R;
+        E->R = nullptr;
+        return E;
+    }
+
+    // Solo tiene hijo izquierdo.
+    if (E == R)
+    {
+        R = E->L;
+        E->L = nullptr;
+        return E;
+    }
+    Node* P = searchParent(R, E);
+    if (P->L == E) P->L = E->L;
+    else P->R = E->L;
+    E->L = nullptr;
+    return E;
+}
+
+Node* BinaryTree::removeFromRoot(char v)
+{
+    return remove(R, v);
+}
+
+// ---------- Modificar ----------
+
+void BinaryTree::modify(Node* n, char v)
+{
+    Node* E = remove(n, v);
+    if (E == nullptr)
+    {
+        std::cout << "Valor no encontrado" << std::endl;
+        return;
+    }
+
+    char temp;
+    std::cout << "Dame nuevo valor: ";
+    std::cin >> temp;
+    insert(&R, temp);
+    delete E;
+}
+
+void BinaryTree::modifyFromRoot(char v)
+{
+    modify(R, v);
+}
+
+
 void BinaryTree::showInOrderFromRoot() { showInOrder(R); }

@@ -17,9 +17,13 @@ public:
     void showTree(BinaryTree *bintree); // Pregunta el método de impresión y lo ejecuta.
 
     // void searchTree();
+    void deleteTree(BinaryTree* bintree);
+    void modifyTree(BinaryTree* bintree);
 
     void insertTree(BinaryTree *bintree);
     void credits();
+
+    char readLetter(); // Lee una letra valida y limpia el resto de la linea.
 };
 
 #endif // Final de MENU_H

@@ -40,16 +40,19 @@ public:
     // showPostOrder(Node *n);
     // showPostOrderFromRoot();
 
-    // search(); // buscar
-    // searchFromRoot(); // buscar
+  
+    // Node *search(Node *n, char v);   
+    // Node *searchFromRoot(char v);
+    Node* searchParent(Node* n, Node* e); // buscar padre
 
     void insert(Node **n, char v);
     void insertFromRoot(char v);
 
-    // delete();
-    
-    // modify();
-    // modifyFromRoot();
+    Node* remove(Node* n, char v); // eliminar
+    Node* removeFromRoot(char v);
+
+    void modify(Node* n, char v); // modificar
+    void modifyFromRoot(char v);
 };
 
 #endif // Final de BINTREE_H
